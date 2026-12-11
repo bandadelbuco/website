@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Falesia – vie e settori</title>
+<!--
+  VIEWER PUBBLICO
+  ----------------
+  Legge `sectors.json` (nella stessa cartella di questa pagina):
+
+  {
+    "title": "Falesia di Esempio",
+    "sectors": [
+      { "name": "Settore A", "image": "img/settore-a.jpg", "data": "data/settore-a.json" },
+      { "name": "Settore B", "image": "img/settore-b.jpg", "data": "data/settore-b.json" }
+    ]
+  }
+
+  - "image": la foto del settore
+  - "data":  il JSON esportato dall'editor per quella foto
+             (contiene campi info + tracciati delle vie)
+
+  NB: i file vengono caricati con fetch(), quindi la pagina va servita da un
+  server web (anche in locale: `python3 -m http.server`). Aperta con doppio
+  clic (file://) i browser bloccano la lettura dei JSON e parte la modalità demo.
+-->
+<style>
+  :root { --bg: #14171a; --panel: #1d2226; --text: #e8eaec; --muted: #9aa3ab; --accent: #ffd400; --hot: #ff3b30; --border: #2d343a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--panel); }
+  header h1 { font-size: 18px; margin: 0; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tabs button { font: inherit; color: var(--text); background: #2a3238; border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+  .tabs button:hover { background: #343d44; }
+  .tabs button.active { background: var(--accent); color: #111; font-weight: 600; border-color: transparent; }
+  .banner { margin: 12px 16px 0; padding: 10px 14px; border-radius: 8px; background: #3a3217; border: 1px solid #6b5a1a; color: #f3e3a0; font-size: 14px; }
+  .banner[hidden] { display: none; }
+
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; padding: 16px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+
+  .stage { position: relative; line-height: 0; border-radius: 10px; overflow: hidden; background: #000; min-height: 120px; }
+  .stage img, .stage svg { display: block; width: 100%; height: auto; }
+  .stage svg { position: absolute; inset: 0; height: 100%; touch-action: manipulation; }
+  .msg { padding: 40px 16px; text-align: center; color: var(--muted); line-height: 1.5; }
+
+  .line { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 2px rgba(0,0,0,.9)); transition: stroke .15s, stroke-width .15s; pointer-events: none; }
+  .hit { fill: none; stroke: transparent; stroke-width: 22; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; cursor: pointer; pointer-events: stroke; }
+  .route.active .line { stroke: var(--hot); stroke-width: 7; }
+  .route:focus { outline: none; }
+  .route:focus-visible .line { stroke: var(--hot); stroke-width: 7; }
+  .dim .route:not(.active) .line { opacity: .45; }
+  .badge-bg { fill: rgba(0,0,0,.75); stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; pointer-events: none; }
+  .badge-tx { fill: #fff; font-family: system-ui, sans-serif; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+  .route.active .badge-bg { stroke: var(--hot); }
+
+  #tooltip { position: fixed; z-index: 50; pointer-events: none; background: rgba(18,18,18,.95); color: #fff; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 6px 24px rgba(0,0,0,.45); font-size: 14px; line-height: 1.45; max-width: 270px; opacity: 0; transform: translateY(4px); transition: opacity .12s, transform .12s; }
+  #tooltip.show { opacity: 1; transform: none; }
+  #tooltip .t-name { font-weight: 700; font-size: 15px; }
+  #tooltip .t-badge { display: inline-block; background: var(--accent); color: #111; font-weight: 700; padding: 0 7px; border-radius: 6px; margin-left: 6px; }
+  #tooltip dl { margin: 6px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; }
+  #tooltip dt { color: var(--muted); }
+  #tooltip dd { margin: 0; }
+  #tooltip .t-long { margin-top: 6px; color: #cfd4d8; font-size: 13px; }
+
+  aside { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; align-self: start; }
+  aside h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 10px; }
+  .route-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 70vh; overflow: auto; }
+  .route-list li { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; }
+  .route-list li:hover, .route-list li.active { background: #2a3238; border-color: var(--border); }
+  .route-list .num { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--accent); display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: none; }
+  .route-list .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .route-list .gr { color: var(--accent); font-weight: 600; }
+  .hint { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="title">Falesia</h1>
+  <nav class="tabs" id="tabs" aria-label="Settori"></nav>
+</header>
+<div class="banner" id="banner" hidden></div>
+
+<main>
+  <div class="stage" id="stage">
+    <img id="photo" alt="">
+    <svg id="overlay" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+  <aside>
+    <h2>Vie</h2>
+    <p class="hint">Passa il mouse sulle linee (o tocca) per vedere i dettagli.</p>
+    <ul class="route-list" id="list"></ul>
+  </aside>
+</main>
+
+<div id="tooltip" role="tooltip"></div>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const $ = id => document.getElementById(id);
+const photo = $('photo'), svg = $('overlay'), stage = $('stage'), tooltip = $('tooltip'), listEl = $('list');
+
+let cfg = null, fields = [], routes = [];
+let imgW = 1600, imgH = 1000;
+let activeId = null, pinned = false, loadToken = 0;
+
+/* ---------- helpers ---------- */
+function defaultFields() {
+  return [
+    { key: 'grade',  label: 'Grado',     type: 'text',     suffix: '',  options: [], badge: true,  tooltip: true },
+    { key: 'length', label: 'Lunghezza', type: 'number',   suffix: 'm', options: [], badge: false, tooltip: true },
+    { key: 'bolts',  label: 'Fix',       type: 'number',   suffix: '',  options: [], badge: false, tooltip: true },
+    { key: 'notes',  label: 'Note',      type: 'textarea', suffix: '',  options: [], badge: false, tooltip: true }
+  ];
+}
+function normalizeField(f) {
+  return { key: f.key, label: f.label ?? f.key, type: f.type || 'text', suffix: f.suffix || '',
+           options: f.options || [], badge: !!f.badge, tooltip: f.tooltip !== false };
+}
+function fmt(f, v) {
+  if (v === undefined || v === null || v === '') return '';
+  return f.suffix ? `${v} ${f.suffix}` : String(v);
+}
+function slugify(s) {
+  return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+function el(name, attrs = {}, parent) {
+  const e = document.createElementNS(NS, name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function pathD(pts) {
+  if (pts.length < 2) return '';
+  const f = n => n.toFixed(1);
+  let d = `M${f(pts[0][0])},${f(pts[0][1])}`;
+  if (pts.length === 2) return d + ` L${f(pts[1][0])},${f(pts[1][1])}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${f(c1[0])},${f(c1[1])} ${f(c2[0])},${f(c2[1])} ${f(p2[0])},${f(p2[1])}`;
+  }
+  return d;
+}
+function badgeText(r) {
+  return fields.filter(f => f.badge).map(f => fmt(f, r.data[f.key])).filter(Boolean).join(' · ');
+}
+
+/* ---------- rendering ---------- */
+function render() {
+  svg.replaceChildren();
+  stage.classList.toggle('dim', activeId !== null);
+  routes.forEach((r, i) => {
+    const g = el('g', { class: 'route', 'data-id': r.id, tabindex: 0, role: 'button', 'aria-label': `${r.name} ${badgeText(r)}` }, svg);
+    const d = pathD(r.points);
+    el('path', { class: 'hit', d }, g);
+    el('path', { class: 'line', d }, g);
+    const [bx, by] = r.points[0];
+    const rad = Math.max(12, imgW / 100);
+    el('circle', { class: 'badge-bg', cx: bx, cy: by, r: rad }, g);
+    el('text', { class: 'badge-tx', x: bx, y: by, 'font-size': rad }, g).textContent = i + 1;
+    bindRoute(g, r);
+  });
+  listEl.replaceChildren();
+  routes.forEach((r, i) => {
+    const li = document.createElement('li');
+    li.dataset.id = r.id;
+    li.innerHTML = '<span class="num"></span><span class="nm"></span><span class="gr"></span>';
+    li.querySelector('.num').textContent = i + 1;
+    li.querySelector('.nm').textContent = r.name;
+    li.querySelector('.gr').textContent = badgeText(r);
+    li.onmouseenter = () => { if (!pinned) setActive(r.id); };
+    li.onmouseleave = () => { if (!pinned) setActive(null); };
+    li.onclick = () => {                      // click/tap sulla lista: evidenzia e mostra il tooltip sulla via
+      const g = svg.querySelector(`.route[data-id="${r.id}"]`);
+      const b = g.getBoundingClientRect();
+      pinned = true; setActive(r.id);
+      showTooltip(r, b.left + b.width / 2, b.top + b.height / 2);
+    };
+    listEl.appendChild(li);
+  });
+}
+
+function setActive(id) {
+  if (activeId === id) return;
+  activeId = id;
+  svg.querySelectorAll('.route').forEach(g => g.classList.toggle('active', Number(g.dataset.id) === id));
+  listEl.querySelectorAll('li').forEach(li => li.classList.toggle('active', Number(li.dataset.id) === id));
+  stage.classList.toggle('dim', id !== null);
+  if (id === null) hideTooltip();
+}
+
+/* ---------- tooltip ---------- */
+function showTooltip(r, x, y) {
+  tooltip.replaceChildren();
+  const head = document.createElement('div');
+  const name = document.createElement('span'); name.className = 't-name'; name.textContent = r.name;
+  head.appendChild(name);
+  fields.filter(f => f.badge).forEach(f => {
+    const v = fmt(f, r.data[f.key]); if (!v) return;
+    const b = document.createElement('span'); b.className = 't-badge'; b.textContent = v; head.appendChild(b);
+  });
+  tooltip.appendChild(head);
+
+  const dl = document.createElement('dl');
+  const longs = [];
+  fields.filter(f => f.tooltip && !f.badge).forEach(f => {
+    const v = fmt(f, r.data[f.key]); if (!v) return;
+    if (f.type === 'textarea') { longs.push(v); return; }
+    const dt = document.createElement('dt'); dt.textContent = f.label;
+    const dd = document.createElement('dd'); dd.textContent = v;
+    dl.append(dt, dd);
+  });
+  if (dl.children.length) tooltip.appendChild(dl);
+  longs.forEach(v => { const n = document.createElement('div'); n.className = 't-long'; n.textContent = v; tooltip.appendChild(n); });
+
+  tooltip.classList.add('show');
+  moveTooltip(x, y);
+}
+function moveTooltip(x, y) {
+  const m = 16, w = tooltip.offsetWidth, h = tooltip.offsetHeight;
+  let left = x + m, top = y + m;
+  if (left + w > innerWidth - 8) left = x - w - m;
+  if (top + h > innerHeight - 8) top = y - h - m;
+  tooltip.style.left = Math.max(8, left) + 'px';
+  tooltip.style.top = Math.max(8, top) + 'px';
+}
+function hideTooltip() { tooltip.classList.remove('show'); }
+
+function bindRoute(g, r) {
+  g.addEventListener('pointerenter', e => { if (e.pointerType === 'touch') return; pinned = false; setActive(r.id); showTooltip(r, e.clientX, e.clientY); });
+  g.addEventListener('pointermove',  e => { if (e.pointerType === 'touch') return; moveTooltip(e.clientX, e.clientY); });
+  g.addEventListener('pointerleave', e => { if (e.pointerType === 'touch') return; setActive(null); });
+  g.addEventListener('pointerdown',  e => { if (e.pointerType !== 'touch') return; e.stopPropagation(); pinned = true; setActive(r.id); showTooltip(r, e.clientX, e.clientY); });
+  g.addEventListener('focus', () => { const b = g.getBoundingClientRect(); setActive(r.id); showTooltip(r, b.left + b.width / 2, b.top + b.height / 2); });
+  g.addEventListener('blur',  () => { if (!pinned) setActive(null); });
+}
+document.addEventListener('pointerdown', e => {      // tocco fuori da vie e lista = chiudi
+  if (pinned && !e.target.closest('.route') && !e.target.closest('.route-list')) { pinned = false; setActive(null); }
+});
+
+/* ---------- caricamento settori ---------- */
+function showMessage(html) {
+  svg.replaceChildren(); listEl.replaceChildren();
+  photo.removeAttribute('src');
+  let m = stage.querySelector('.msg');
+  if (!m) { m = document.createElement('div'); m.className = 'msg'; stage.appendChild(m); }
+  m.innerHTML = html;
+}
+function clearMessage() { stage.querySelector('.msg')?.remove(); }
+
+async function openSector(i) {
+  const token = ++loadToken;
+  const s = cfg.sectors[i];
+  pinned = false; activeId = null; hideTooltip();
+  document.querySelectorAll('#tabs button').forEach((b, k) => b.classList.toggle('active', k === i));
+  history.replaceState(null, '', '#' + slugify(s.name));
+  photo.alt = `Foto del ${s.name}`;
+  document.title = `${s.name} – ${cfg.title || 'Falesia'}`;
+
+  try {
+    const data = s.inline || await (await fetch(s.data)).json();
+    if (token !== loadToken) return;
+    fields = Array.isArray(data.fields) ? data.fields.map(normalizeField) : defaultFields();
+    routes = (data.routes || []).map((r, k) => {
+      const { name, points, data: d, ...legacy } = r;
+      return { id: k + 1, name: name || 'Via', points, data: d || legacy };
+    });
+    clearMessage();
+    await new Promise((res, rej) => { photo.onload = res; photo.onerror = () => rej(new Error('img')); photo.src = s.image; });
+    if (token !== loadToken) return;
+    imgW = photo.naturalWidth; imgH = photo.naturalHeight;
+    svg.setAttribute('viewBox', `0 0 ${imgW} ${imgH}`);
+    render();
+  } catch (err) {
+    if (token !== loadToken) return;
+    showMessage(`Impossibile caricare il settore "${s.name}".<br>Controlla i percorsi di <code>image</code> e <code>data</code> in sectors.json.`);
+  }
+}
+
+function buildTabs() {
+  const nav = $('tabs');
+  nav.replaceChildren();
+  if (cfg.sectors.length < 2) return;
+  cfg.sectors.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.textContent = s.name;
+    b.onclick = () => openSector(i);
+    nav.appendChild(b);
+  });
+}
+
+/* ---------- demo (se sectors.json non è raggiungibile) ---------- */
+function makeDemoImage() {
+  const c = document.createElement('canvas');
+  c.width = 1600; c.height = 1000;
+  const g = c.getContext('2d');
+  let s = 11;
+  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const sky = g.createLinearGradient(0, 0, 0, 1000);
+  sky.addColorStop(0, '#8fbfe6'); sky.addColorStop(1, '#dcebf4');
+  g.fillStyle = sky; g.fillRect(0, 0, 1600, 1000);
+  const rock = g.createLinearGradient(0, 0, 1600, 0);
+  rock.addColorStop(0, '#857c6d'); rock.addColorStop(.5, '#bcad92'); rock.addColorStop(1, '#776e60');
+  g.fillStyle = rock;
+  g.beginPath(); g.moveTo(0, 140);
+  for (let x = 0; x <= 1600; x += 80) g.lineTo(x, 100 + rnd() * 80);
+  g.lineTo(1600, 1000); g.lineTo(0, 1000); g.closePath(); g.fill();
+  for (let i = 0; i < 1100; i++) {
+    const x = rnd() * 1600, y = 170 + rnd() * 830, w = 1 + rnd() * 5, h = 20 + rnd() * 150;
+    g.fillStyle = rnd() < .5 ? `rgba(40,30,20,${.03 + rnd() * .08})` : `rgba(255,245,225,${.03 + rnd() * .07})`;
+    g.fillRect(x, y, w, h);
+  }
+  g.fillStyle = '#3f5a34';
+  g.beginPath(); g.moveTo(0, 1000);
+  for (let x = 0; x <= 1600; x += 40) g.lineTo(x, 940 + rnd() * 50);
+  g.lineTo(1600, 1000); g.closePath(); g.fill();
+  return c.toDataURL('image/jpeg', .9);
+}
+function demoConfig() {
+  const routes = [
+    { name: 'Spigolo Nord', data: { grade: '6a', length: 25, bolts: 8, notes: 'Classica della falesia, bella arrampicata su placca.' }, points: [[330,920],[350,780],[320,620],[355,470],[340,300]] },
+    { name: 'Diedro Giallo', data: { grade: '6c', length: 30, bolts: 10, notes: 'Diedro continuo, finale più duro.' }, points: [[700,930],[690,770],[730,610],[710,450],[745,280]] },
+    { name: 'Fessura Bianca', data: { grade: '5c', length: 22, bolts: 7, notes: 'Ideale per scaldarsi.' }, points: [[1010,930],[1040,780],[1000,640],[1030,480],[1015,330]] }
+  ];
+  const img = makeDemoImage();
+  return { title: 'Falesia (demo)', sectors: [
+    { name: 'Settore demo A', image: img, inline: { fields: defaultFields(), routes } },
+    { name: 'Settore demo B', image: img, inline: { fields: defaultFields(), routes: routes.slice(0, 2).map(r => ({ ...r, name: r.name + ' bis' })) } }
+  ] };
+}
+
+/* ---------- avvio ---------- */
+(async function init() {
+  try {
+    const r = await fetch('sectors.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error(r.status);
+    cfg = await r.json();
+    if (!cfg.sectors || !cfg.sectors.length) throw new Error('empty');
+  } catch (e) {
+    cfg = demoConfig();
+    const b = $('banner');
+    b.hidden = false;
+    b.textContent = location.protocol === 'file:'
+      ? 'Modalità demo: la pagina è aperta da file locale e il browser non permette di leggere sectors.json. Servila da un server web (es. "python3 -m http.server") per usare i tuoi dati.'
+      : 'Modalità demo: sectors.json non trovato nella stessa cartella di questa pagina.';
+  }
+  $('title').textContent = cfg.title || 'Falesia';
+  buildTabs();
+  const wanted = location.hash.slice(1);
+  let idx = cfg.sectors.findIndex(s => slugify(s.name) === wanted);
+  openSector(idx >= 0 ? idx : 0);
+})();
+
+window.addEventListener('hashchange', () => {
+  const i = cfg && cfg.sectors.findIndex(s => slugify(s.name) === location.hash.slice(1));
+  if (i >= 0) openSector(i);
+});
+</script>
+</body>
+</html>
