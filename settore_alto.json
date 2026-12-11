@@ -1,0 +1,190 @@
+{
+  "version": 2,
+  "autoNumbering": true,
+  "name": "Settore demo",
+  "image": {
+    "width": 1600,
+    "height": 900
+  },
+  "fields": [
+    {
+      "key": "grade",
+      "label": "Grado",
+      "type": "text",
+      "suffix": "",
+      "options": [],
+      "badge": true,
+      "tooltip": true
+    },
+    {
+      "key": "length",
+      "label": "Lunghezza",
+      "type": "number",
+      "suffix": "m",
+      "options": [],
+      "badge": false,
+      "tooltip": true
+    },
+    {
+      "key": "bolts",
+      "label": "Fix",
+      "type": "number",
+      "suffix": "",
+      "options": [],
+      "badge": false,
+      "tooltip": true
+    },
+    {
+      "key": "notes",
+      "label": "Note",
+      "type": "textarea",
+      "suffix": "",
+      "options": [],
+      "badge": false,
+      "tooltip": true
+    }
+  ],
+  "routes": [
+    {
+      "name": "3:13 PM",
+      "data": {
+        "grade": "6c+/7a",
+        "length": 28,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          640,
+          716
+        ],
+        [
+          641,
+          584
+        ],
+        [
+          640,
+          479
+        ],
+        [
+          635,
+          383
+        ],
+        [
+          647,
+          287
+        ],
+        [
+          655,
+          250
+        ],
+        [
+          643,
+          195
+        ],
+        [
+          634,
+          145
+        ],
+        [
+          614,
+          65
+        ]
+      ]
+    },
+    {
+      "name": "La vita è stranea",
+      "data": {
+        "grade": "7a+",
+        "length": 25,
+        "bolts": 10,
+        "notes": ""
+      },
+      "points": [
+        [
+          688,
+          732
+        ],
+        [
+          688,
+          633
+        ],
+        [
+          690,
+          554
+        ],
+        [
+          694,
+          474
+        ],
+        [
+          714,
+          449
+        ],
+        [
+          745,
+          392
+        ],
+        [
+          749,
+          324
+        ],
+        [
+          737,
+          260
+        ],
+        [
+          727,
+          203
+        ],
+        [
+          727,
+          157
+        ]
+      ]
+    },
+    {
+      "name": "La lotta paga",
+      "data": {
+        "grade": "7a/+",
+        "length": 25,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          772,
+          729
+        ],
+        [
+          780,
+          605
+        ],
+        [
+          785,
+          521
+        ],
+        [
+          801,
+          455
+        ],
+        [
+          783,
+          394
+        ],
+        [
+          806,
+          345
+        ],
+        [
+          803,
+          234
+        ],
+        [
+          792,
+          167
+        ]
+      ]
+    }
+  ]
+}
