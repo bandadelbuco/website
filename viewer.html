@@ -26,7 +26,17 @@
   clic (file://) i browser bloccano la lettura dei JSON e parte la modalità demo.
 -->
 <style>
-  :root { --bg: #14171a; --panel: #1d2226; --text: #e8eaec; --muted: #9aa3ab; --accent: #ffd400; --hot: #ff3b30; --border: #2d343a; }
+  :root { 
+    --bg: #14171a; 
+    --panel: #1d2226; 
+    --text: #e8eaec; 
+    --muted: #9aa3ab; 
+    --accent: #ffd400; 
+    --hot: #ff3b30; 
+    --border: #2d343a;
+    --line-w: 2.5;      /* spessore delle linee delle vie (px) */
+    --line-w-hot: 4.5;  /* spessore della via evidenziata (hover) */
+  }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
   header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--panel); }
