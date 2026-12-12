@@ -56,11 +56,11 @@
   .stage svg { position: absolute; inset: 0; height: 100%; touch-action: manipulation; }
   .msg { padding: 40px 16px; text-align: center; color: var(--muted); line-height: 1.5; }
 
-  .line { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 2px rgba(0,0,0,.9)); transition: stroke .15s, stroke-width .15s; pointer-events: none; }
+  .line { fill: none; stroke: var(--accent); stroke-width: var(--line-w); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 2px rgba(0,0,0,.9)); transition: stroke .15s, stroke-width .15s; pointer-events: none; }
   .hit { fill: none; stroke: transparent; stroke-width: 22; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; cursor: pointer; pointer-events: stroke; }
-  .route.active .line { stroke: var(--hot); stroke-width: 7; }
+  .route.active .line { stroke: var(--hot); stroke-width: var(--line-w-hot); }
   .route:focus { outline: none; }
-  .route:focus-visible .line { stroke: var(--hot); stroke-width: 7; }
+  .route:focus-visible .line { stroke: var(--hot); stroke-width: var(--line-w-hot); }
   .dim .route:not(.active) .line { opacity: .45; }
   .badge-bg { fill: rgba(0,0,0,.75); stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; pointer-events: none; }
   .badge-tx { fill: #fff; font-family: system-ui, sans-serif; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
