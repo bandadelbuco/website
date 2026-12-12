@@ -1,6 +1,6 @@
 {
   "title": "Gabbiotto",
   "sectors": [
-    { "name": "Settore Alto", "image": "settore_alto.jpeg", "data": "settore_alto.json" }
+    { "name": "Settore Alto", "image": "settore-alto.jpeg", "data": "settore-alto.json" }
   ]
 }
