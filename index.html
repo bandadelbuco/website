@@ -72,6 +72,25 @@
     }
   }
 
+  /* VERSIONE TELEFONO (schermi verticali): foto rimpicciolita, buco al centro e roccia che sfuma nel buio sopra e sotto.
+     --hole-w-m = larghezza del buco in % della larghezza dello schermo (più basso = buco più piccolo) */
+  @media (max-aspect-ratio: 1/1) {
+    .hero {
+      --hole-w-m: 70;
+      --w: calc(var(--hole-w-m) * 1vw / .425);   /* .425 = larghezza del buco rispetto alla foto */
+    }
+    .hero img {
+      inset: auto;
+      width: var(--w); height: auto; max-width: none;
+      left: calc(50% - .425 * var(--w));          /* buco al centro in orizzontale */
+      top: calc(50% - .53 * var(--w) * .6669);    /* buco al centro in verticale (.6669 = altezza/larghezza della foto) */
+      transform: translate(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -14px));
+      transform-origin: center;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24%, #000 76%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0, #000 24%, #000 76%, transparent 100%);
+    }
+  }
+
   .title {
     position: absolute;
     top: clamp(24px, 9vh, 90px);
@@ -188,6 +207,9 @@
     html { scroll-behavior: auto; }
     .hero img { transition: none; transform: translate(calc(50% - var(--hole-x)), calc(50% - var(--hole-y))) scale(var(--zoom)); }
     .title, .portal, .scroll, .portal::before, .scroll i { animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) and (max-aspect-ratio: 1/1) {
+    .hero img { transform: none; }
   }
 </style>
 </head>
