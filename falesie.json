@@ -1,0 +1,35 @@
+{
+  "title": "Le falesie",
+  "crags": [
+    {
+      "id": "gabbiotto",
+      "name": "Gabbiotto",
+      "description": "Descrizione della falesia da inserire.",
+      "access": "Come arrivare: da inserire (parcheggio, sentiero, tempo di avvicinamento).",
+      "sectors": "sectors.json",
+      "gps": { "lat": 44.10, "lng": 11.20 },
+      "parking": { "lat": 44.095, "lng": 11.185 },
+      "placeholder": true
+    },
+    {
+      "id": "esempio-1",
+      "name": "Falesia di esempio 1",
+      "description": "Falesia segnaposto: sostituisci o elimina questa voce.",
+      "access": "Come arrivare: da inserire.",
+      "sectors": null,
+      "gps": { "lat": 44.35, "lng": 11.60 },
+      "parking": null,
+      "placeholder": true
+    },
+    {
+      "id": "esempio-2",
+      "name": "Falesia di esempio 2",
+      "description": "Falesia segnaposto: sostituisci o elimina questa voce.",
+      "access": "Come arrivare: da inserire.",
+      "sectors": null,
+      "gps": { "lat": 43.90, "lng": 10.80 },
+      "parking": null,
+      "placeholder": true
+    }
+  ]
+}
