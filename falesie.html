@@ -135,7 +135,7 @@
   </div>
 </main>
 
-<footer>Mappe: contributori <a href="https://www.openstreetmap.org/copyright" style="color:inherit">OpenStreetMap</a>, OpenTopoMap, Esri</footer>
+<footer>Mappe: contributori <a href="https://www.openstreetmap.org/copyright" style="color:inherit">OpenStreetMap</a>, OpenTopoMap</footer>
 
 <!-- dati di riserva: usati solo se falesie.json non è raggiungibile (es. file aperto con doppio clic) -->
 <script id="fallback" type="application/json">{"title": "Le falesie", "crags": [{"id": "gabbiotto", "name": "Gabbiotto", "description": "Descrizione della falesia da inserire.", "access": "Come arrivare: da inserire (parcheggio, sentiero, tempo di avvicinamento).", "sectors": "sectors.json", "gps": {"lat": 44.1, "lng": 11.2}, "parking": {"lat": 44.095, "lng": 11.185}, "placeholder": true}, {"id": "esempio-1", "name": "Falesia di esempio 1", "description": "Falesia segnaposto: sostituisci o elimina questa voce.", "access": "Come arrivare: da inserire.", "sectors": null, "gps": {"lat": 44.35, "lng": 11.6}, "parking": null, "placeholder": true}, {"id": "esempio-2", "name": "Falesia di esempio 2", "description": "Falesia segnaposto: sostituisci o elimina questa voce.", "access": "Come arrivare: da inserire.", "sectors": null, "gps": {"lat": 43.9, "lng": 10.8}, "parking": null, "placeholder": true}]}</script>
@@ -275,10 +275,6 @@
       'Standard': L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
         attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-      }),
-      'Satellite': L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 19, maxNativeZoom: 18,
-        attribution: 'Immagini © Esri, Maxar, Earthstar Geographics e la community GIS'
       })
     };
     var LAYER_DEFAULT = 'Topografica';
