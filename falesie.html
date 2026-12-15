@@ -61,9 +61,9 @@
   /* ---- layout: elenco a sinistra, mappa a destra ---- */
   .layout { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(320px, 440px) minmax(0, 1fr); }
   .list { overflow: auto; padding: 16px; display: grid; gap: 12px; align-content: start; }
-  .mapwrap { position: relative; min-height: 300px; background: #0f1215; }
-  #map { position: absolute; inset: 0; background: #0f1215; }
-  .map-msg { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--muted); margin: 0; }
+  .mapwrap { position: relative; min-height: 300px; background: #e9e6df; }
+  #map { position: absolute; inset: 0; background: #e9e6df; }
+  .map-msg { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: #555; margin: 0; }
   .map-msg[hidden] { display: none; }
 
   @media (min-width: 861px) { body { height: 100vh; height: 100svh; overflow: hidden; } }
@@ -103,8 +103,7 @@
   .btn.disabled { opacity: .55; cursor: default; pointer-events: none; }
 
   /* ---- mappa ---- */
-  .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.92) contrast(.9) saturate(.7); }   /* mappa in tema scuro */
-  .leaflet-container { font: inherit; background: #0f1215; }
+  .leaflet-container { font: inherit; background: #e9e6df; }
   .pin, .pin-p { display: block; transition: transform .15s, box-shadow .15s; }
   .pin { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); border: 3px solid #111; box-shadow: 0 0 0 2px rgba(255,255,255,.85), 0 2px 8px rgba(0,0,0,.6); }
   .pin-p { width: 22px; height: 22px; border-radius: 6px; background: var(--blue); border: 2px solid #fff; color: #fff; font: 700 13px/18px system-ui, sans-serif; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.6); }
@@ -136,7 +135,7 @@
   </div>
 </main>
 
-<footer>Mappa © contributori <a href="https://www.openstreetmap.org/copyright" style="color:inherit">OpenStreetMap</a></footer>
+<footer>Mappe: contributori <a href="https://www.openstreetmap.org/copyright" style="color:inherit">OpenStreetMap</a>, OpenTopoMap, Esri</footer>
 
 <!-- dati di riserva: usati solo se falesie.json non è raggiungibile (es. file aperto con doppio clic) -->
 <script id="fallback" type="application/json">{"title": "Le falesie", "crags": [{"id": "gabbiotto", "name": "Gabbiotto", "description": "Descrizione della falesia da inserire.", "access": "Come arrivare: da inserire (parcheggio, sentiero, tempo di avvicinamento).", "sectors": "sectors.json", "gps": {"lat": 44.1, "lng": 11.2}, "parking": {"lat": 44.095, "lng": 11.185}, "placeholder": true}, {"id": "esempio-1", "name": "Falesia di esempio 1", "description": "Falesia segnaposto: sostituisci o elimina questa voce.", "access": "Come arrivare: da inserire.", "sectors": null, "gps": {"lat": 44.35, "lng": 11.6}, "parking": null, "placeholder": true}, {"id": "esempio-2", "name": "Falesia di esempio 2", "description": "Falesia segnaposto: sostituisci o elimina questa voce.", "access": "Come arrivare: da inserire.", "sectors": null, "gps": {"lat": 43.9, "lng": 10.8}, "parking": null, "placeholder": true}]}</script>
@@ -265,11 +264,31 @@
       m.textContent = 'Mappa non disponibile (controlla la connessione). Puoi comunque usare l\'elenco e i link «Indicazioni».';
       return;
     }
-    map = L.map('map', { zoomControl: true }).setView([42.5, 12.5], 6);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    }).addTo(map);
+    map = L.map('map', { zoomControl: true, maxZoom: 19 }).setView([42.5, 12.5], 6);
+
+    // livelli di mappa: il primo è quello predefinito (modificabile, vedi LAYER_DEFAULT)
+    var layers = {
+      'Topografica': L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+        subdomains: 'abc', maxZoom: 19, maxNativeZoom: 17,
+        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM | stile © <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'
+      }),
+      'Standard': L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      }),
+      'Satellite': L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19, maxNativeZoom: 18,
+        attribution: 'Immagini © Esri, Maxar, Earthstar Geographics e la community GIS'
+      })
+    };
+    var LAYER_DEFAULT = 'Topografica';
+    var saved = null;
+    try { saved = localStorage.getItem('bdb-map-layer'); } catch (e) {}
+    layers[layers[saved] ? saved : LAYER_DEFAULT].addTo(map);
+    L.control.layers(layers, null, { position: 'topright', collapsed: true }).addTo(map);
+    map.on('baselayerchange', function (e) {
+      try { localStorage.setItem('bdb-map-layer', e.name); } catch (err) {}
+    });
 
     var bounds = [];
     withGps.forEach(function (c) {
