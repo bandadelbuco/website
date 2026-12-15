@@ -5,8 +5,7 @@
       "id": "gabbiotto",
       "name": "Gabbiotto",
       "description": "Valida alternativa alla classica falesia del Gabbio.",
-      "access": "Come arrivare: stesso parcheggio del Gabbio. entrare nel paesino e dove inizia il sentiero per il Gabbio, che svolta a destra, proseguire dritti e poi a sinistra, fino ad arrivare  ad un punto panoramico in cui si cambia versante.
-      Da qui in piano per circa 300 metri fino ad una piccola frana (ometto). Svoltare nettamente a destra e seguire la traccia passando sotto un muretto con vie pre-esistenti. 15 minuti dalla macchina.",
+      "access": "Come arrivare: stesso parcheggio del Gabbio. entrare nel paesino e dove inizia il sentiero per il Gabbio, che svolta a destra, proseguire dritti e poi a sinistra, fino ad arrivare  ad un punto panoramico in cui si cambia versante.\nDa qui in piano per circa 300 metri fino ad una piccola frana (ometto). Svoltare nettamente a destra e seguire la traccia passando sotto un muretto con vie pre-esistenti. 15 minuti dalla macchina.",
       "sectors": "sectors.json",
       "gps": { "lat": 44.10, "lng": 11.20 },
       "parking": { "lat": 44.095, "lng": 11.185 },
