@@ -298,7 +298,7 @@
       if (validPt(c.parking)) {
         var pIcon = L.divIcon({ className: '', html: '<span class="pin-p">P</span>', iconSize: [22, 22], iconAnchor: [11, 11] });
         L.marker([c.parking.lat, c.parking.lng], { icon: pIcon, title: 'Parcheggio – ' + c.name, alt: 'Parcheggio ' + c.name, keyboard: false }).addTo(map);
-        L.polyline([[c.parking.lat, c.parking.lng], [c.gps.lat, c.gps.lng]], { color: '#ffd400', weight: 2, dashArray: '4 6', opacity: .8 }).addTo(map);
+//        L.polyline([[c.parking.lat, c.parking.lng], [c.gps.lat, c.gps.lng]], { color: '#ffd400', weight: 2, dashArray: '4 6', opacity: .8 }).addTo(map); 
         bounds.push([c.parking.lat, c.parking.lng]);
       }
     });
