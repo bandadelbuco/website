@@ -8,9 +8,7 @@
       "access": "Come arrivare: stesso parcheggio del Gabbio. entrare nel paesino e dove inizia il sentiero per il Gabbio, che svolta a destra, proseguire dritti e seguire i tornanti, fino ad arrivare  ad un punto panoramico in cui si cambia versante.\nDa qui in piano per circa 300 metri fino ad una piccola frana (ometto). Svoltare nettamente a destra e seguire la traccia passando sotto un muretto con vie pre-esistenti. 15 minuti dalla macchina.",
       "sectors": "sectors.json",
       "gps": { "lat": 42.631685163372644, "lng": 12.781534138242376 },
-      "parking": { "lat": 42.628456805629895, "lng": 12.78298723784267 },
-      
-      "placeholder": true
+      "parking": { "lat": 42.628456805629895, "lng": 12.78298723784267 }
     },
     {
       "id": "esempio-1",
