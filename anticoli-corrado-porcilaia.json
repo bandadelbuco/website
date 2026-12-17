@@ -1,0 +1,474 @@
+{
+  "version": 2,
+  "autoNumbering": true,
+  "name": "Anticoli corrado porcilaia",
+  "image": {
+    "width": 1600,
+    "height": 1200
+  },
+  "fields": [
+    {
+      "key": "grade",
+      "label": "Grado",
+      "type": "text",
+      "suffix": "",
+      "options": [],
+      "badge": true,
+      "tooltip": true
+    },
+    {
+      "key": "length",
+      "label": "Lunghezza",
+      "type": "number",
+      "suffix": "m",
+      "options": [],
+      "badge": false,
+      "tooltip": true
+    },
+    {
+      "key": "bolts",
+      "label": "Fix",
+      "type": "number",
+      "suffix": "",
+      "options": [],
+      "badge": false,
+      "tooltip": true
+    },
+    {
+      "key": "notes",
+      "label": "Note",
+      "type": "textarea",
+      "suffix": "",
+      "options": [],
+      "badge": false,
+      "tooltip": true
+    }
+  ],
+  "routes": [
+    {
+      "name": "Nonna rosa",
+      "data": {
+        "grade": "6b",
+        "length": 18,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          7,
+          787
+        ],
+        [
+          23,
+          687
+        ],
+        [
+          51,
+          619
+        ],
+        [
+          79,
+          517
+        ],
+        [
+          92,
+          437
+        ],
+        [
+          136,
+          340
+        ],
+        [
+          186,
+          246
+        ],
+        [
+          226,
+          184
+        ],
+        [
+          229,
+          163
+        ]
+      ]
+    },
+    {
+      "name": "Pertugio",
+      "data": {
+        "grade": "6c+",
+        "length": 24,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          64,
+          814
+        ],
+        [
+          119,
+          668
+        ],
+        [
+          141,
+          561
+        ],
+        [
+          216,
+          401
+        ],
+        [
+          271,
+          287
+        ],
+        [
+          295,
+          222
+        ],
+        [
+          297,
+          127
+        ],
+        [
+          299,
+          100
+        ]
+      ]
+    },
+    {
+      "name": "la gente beve",
+      "data": {
+        "grade": "6a",
+        "length": 15,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          192,
+          860
+        ],
+        [
+          267,
+          705
+        ],
+        [
+          332,
+          544
+        ],
+        [
+          369,
+          421
+        ],
+        [
+          408,
+          338
+        ],
+        [
+          403,
+          257
+        ]
+      ]
+    },
+    {
+      "name": "Parenaria",
+      "data": {
+        "grade": "progetto",
+        "length": "",
+        "bolts": "",
+        "notes": "da modificare"
+      },
+      "points": [
+        [
+          404,
+          924
+        ],
+        [
+          436,
+          736
+        ],
+        [
+          445,
+          565
+        ],
+        [
+          494,
+          444
+        ],
+        [
+          532,
+          362
+        ],
+        [
+          614,
+          140
+        ],
+        [
+          620,
+          25
+        ]
+      ]
+    },
+    {
+      "name": "le modelle di anticoli",
+      "data": {
+        "grade": "7a+",
+        "length": "",
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          525,
+          956
+        ],
+        [
+          559,
+          723
+        ],
+        [
+          586,
+          525
+        ],
+        [
+          595,
+          412
+        ],
+        [
+          623,
+          299
+        ],
+        [
+          645,
+          257
+        ],
+        [
+          665,
+          146
+        ],
+        [
+          662,
+          50
+        ],
+        [
+          644,
+          5
+        ]
+      ]
+    },
+    {
+      "name": "Zampogna",
+      "data": {
+        "grade": "7b",
+        "length": 13,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          662,
+          985
+        ],
+        [
+          667,
+          831
+        ],
+        [
+          698,
+          658
+        ],
+        [
+          720,
+          470
+        ],
+        [
+          753,
+          305
+        ],
+        [
+          802,
+          160
+        ],
+        [
+          821,
+          61
+        ],
+        [
+          836,
+          12
+        ]
+      ]
+    },
+    {
+      "name": "due peroni",
+      "data": {
+        "grade": "",
+        "length": 13,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          825,
+          1003
+        ],
+        [
+          811,
+          818
+        ],
+        [
+          809,
+          755
+        ],
+        [
+          871,
+          632
+        ],
+        [
+          876,
+          526
+        ],
+        [
+          871,
+          354
+        ],
+        [
+          852,
+          38
+        ],
+        [
+          852,
+          21
+        ]
+      ]
+    },
+    {
+      "name": "Formicaio",
+      "data": {
+        "grade": "8a",
+        "length": 13,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          1102,
+          1045
+        ],
+        [
+          1095,
+          789
+        ],
+        [
+          1095,
+          553
+        ],
+        [
+          1017,
+          408
+        ],
+        [
+          966,
+          258
+        ],
+        [
+          936,
+          151
+        ],
+        [
+          929,
+          21
+        ]
+      ]
+    },
+    {
+      "name": "Petto di vongola",
+      "data": {
+        "grade": "7b",
+        "length": 11,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          1356,
+          1065
+        ],
+        [
+          1308,
+          730
+        ],
+        [
+          1270,
+          562
+        ],
+        [
+          1192,
+          386
+        ],
+        [
+          1119,
+          165
+        ]
+      ]
+    },
+    {
+      "name": "Smegma",
+      "data": {
+        "grade": "7a+",
+        "length": 10,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          1513,
+          1067
+        ],
+        [
+          1444,
+          693
+        ],
+        [
+          1403,
+          487
+        ],
+        [
+          1384,
+          330
+        ],
+        [
+          1332,
+          166
+        ]
+      ]
+    },
+    {
+      "name": "Eiaculazio precozio",
+      "data": {
+        "grade": "7a",
+        "length": 10,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          1599,
+          1056
+        ],
+        [
+          1582,
+          645
+        ],
+        [
+          1548,
+          533
+        ],
+        [
+          1496,
+          193
+        ]
+      ]
+    }
+  ]
+}
