@@ -1,0 +1,837 @@
+{
+  "version": 2,
+  "autoNumbering": true,
+  "name": "Settore demo",
+  "image": {
+    "width": 1600,
+    "height": 900
+  },
+  "fields": [
+    {
+      "key": "grade",
+      "label": "Grado",
+      "type": "text",
+      "suffix": "",
+      "options": [],
+      "badge": true,
+      "tooltip": true
+    },
+    {
+      "key": "length",
+      "label": "Lunghezza",
+      "type": "number",
+      "suffix": "m",
+      "options": [],
+      "badge": false,
+      "tooltip": true
+    },
+    {
+      "key": "bolts",
+      "label": "Fix",
+      "type": "number",
+      "suffix": "",
+      "options": [],
+      "badge": false,
+      "tooltip": true
+    },
+    {
+      "key": "notes",
+      "label": "Note",
+      "type": "textarea",
+      "suffix": "",
+      "options": [],
+      "badge": false,
+      "tooltip": true
+    }
+  ],
+  "routes": [
+    {
+      "name": "Fatte i cazzi tua pelato",
+      "data": {
+        "grade": "6c+",
+        "length": 25,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          510,
+          751
+        ],
+        [
+          506,
+          698
+        ],
+        [
+          508,
+          662
+        ],
+        [
+          517,
+          589
+        ],
+        [
+          499,
+          531
+        ]
+      ]
+    },
+    {
+      "name": "levate sto ciuccio",
+      "data": {
+        "grade": "5c",
+        "length": 15,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          537,
+          767
+        ],
+        [
+          534,
+          692
+        ],
+        [
+          534,
+          634
+        ],
+        [
+          534,
+          611
+        ]
+      ]
+    },
+    {
+      "name": "segale cornuta L2 8a",
+      "data": {
+        "grade": "",
+        "length": 25,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          571,
+          635
+        ],
+        [
+          575,
+          586
+        ],
+        [
+          554,
+          527
+        ]
+      ]
+    },
+    {
+      "name": "segale cornuta l1 7a+",
+      "data": {
+        "grade": "",
+        "length": "",
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          575,
+          772
+        ],
+        [
+          573,
+          648
+        ]
+      ]
+    },
+    {
+      "name": "Babbione fatti furbo",
+      "data": {
+        "grade": "7b+/c",
+        "length": 25,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          605,
+          767
+        ],
+        [
+          602,
+          681
+        ],
+        [
+          606,
+          617
+        ],
+        [
+          624,
+          556
+        ],
+        [
+          624,
+          483
+        ]
+      ]
+    },
+    {
+      "name": "Finger party",
+      "data": {
+        "grade": "7b+",
+        "length": 25,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          634,
+          771
+        ],
+        [
+          633,
+          709
+        ],
+        [
+          647,
+          658
+        ],
+        [
+          660,
+          603
+        ],
+        [
+          661,
+          562
+        ],
+        [
+          661,
+          517
+        ],
+        [
+          657,
+          477
+        ]
+      ]
+    },
+    {
+      "name": "Stramonio",
+      "data": {
+        "grade": "6b+",
+        "length": 13,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          672,
+          783
+        ],
+        [
+          675,
+          718
+        ],
+        [
+          681,
+          681
+        ],
+        [
+          686,
+          611
+        ]
+      ]
+    },
+    {
+      "name": "facili roccette",
+      "data": {
+        "grade": "6c",
+        "length": 13,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          703,
+          795
+        ],
+        [
+          706,
+          750
+        ],
+        [
+          720,
+          668
+        ],
+        [
+          720,
+          632
+        ],
+        [
+          706,
+          604
+        ]
+      ]
+    },
+    {
+      "name": "metodo classico",
+      "data": {
+        "grade": "7a+",
+        "length": 25,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          729,
+          794
+        ],
+        [
+          730,
+          720
+        ],
+        [
+          744,
+          690
+        ],
+        [
+          744,
+          663
+        ],
+        [
+          734,
+          600
+        ],
+        [
+          722,
+          549
+        ],
+        [
+          718,
+          475
+        ]
+      ]
+    },
+    {
+      "name": "Progetto",
+      "data": {
+        "grade": "",
+        "length": 0,
+        "bolts": "",
+        "notes": "Da finire"
+      },
+      "points": [
+        [
+          753,
+          800
+        ],
+        [
+          754,
+          726
+        ],
+        [
+          761,
+          660
+        ],
+        [
+          761,
+          629
+        ],
+        [
+          763,
+          578
+        ],
+        [
+          750,
+          510
+        ]
+      ]
+    },
+    {
+      "name": "Mazzaland",
+      "data": {
+        "grade": "7a",
+        "length": 30,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          782,
+          785
+        ],
+        [
+          785,
+          729
+        ],
+        [
+          791,
+          693
+        ],
+        [
+          791,
+          622
+        ],
+        [
+          780,
+          529
+        ],
+        [
+          784,
+          468
+        ],
+        [
+          785,
+          413
+        ],
+        [
+          785,
+          395
+        ]
+      ]
+    },
+    {
+      "name": "PianoB",
+      "data": {
+        "grade": "6a",
+        "length": 13,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          809,
+          779
+        ],
+        [
+          809,
+          711
+        ],
+        [
+          811,
+          655
+        ],
+        [
+          839,
+          605
+        ],
+        [
+          853,
+          584
+        ]
+      ]
+    },
+    {
+      "name": "Pianob l2 ???",
+      "data": {
+        "grade": "proj",
+        "length": 30,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          812,
+          614
+        ],
+        [
+          808,
+          557
+        ],
+        [
+          808,
+          520
+        ],
+        [
+          812,
+          481
+        ],
+        [
+          826,
+          400
+        ]
+      ]
+    },
+    {
+      "name": "La fia de mazinga",
+      "data": {
+        "grade": "5c",
+        "length": 10,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          846,
+          786
+        ],
+        [
+          845,
+          718
+        ],
+        [
+          855,
+          673
+        ],
+        [
+          864,
+          633
+        ],
+        [
+          869,
+          601
+        ]
+      ]
+    },
+    {
+      "name": "Mazinga",
+      "data": {
+        "grade": "7c+",
+        "length": 30,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          862,
+          571
+        ],
+        [
+          864,
+          536
+        ],
+        [
+          866,
+          498
+        ],
+        [
+          867,
+          453
+        ],
+        [
+          856,
+          419
+        ]
+      ]
+    },
+    {
+      "name": "Arrivederci Vejano",
+      "data": {
+        "grade": "8a",
+        "length": 35,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          879,
+          793
+        ],
+        [
+          881,
+          703
+        ],
+        [
+          893,
+          655
+        ],
+        [
+          891,
+          604
+        ],
+        [
+          891,
+          518
+        ],
+        [
+          888,
+          458
+        ],
+        [
+          893,
+          413
+        ],
+        [
+          893,
+          374
+        ]
+      ]
+    },
+    {
+      "name": "Blue Train",
+      "data": {
+        "grade": "7b+",
+        "length": 35,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          912,
+          787
+        ],
+        [
+          912,
+          697
+        ],
+        [
+          917,
+          640
+        ],
+        [
+          922,
+          580
+        ],
+        [
+          938,
+          477
+        ],
+        [
+          927,
+          419
+        ]
+      ]
+    },
+    {
+      "name": "Pippi?",
+      "data": {
+        "grade": "7a",
+        "length": 25,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          951,
+          787
+        ],
+        [
+          952,
+          751
+        ],
+        [
+          952,
+          708
+        ],
+        [
+          952,
+          653
+        ],
+        [
+          949,
+          571
+        ],
+        [
+          955,
+          515
+        ]
+      ]
+    },
+    {
+      "name": "Skilla",
+      "data": {
+        "grade": "7a+",
+        "length": 28,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          1008,
+          780
+        ],
+        [
+          1006,
+          741
+        ],
+        [
+          993,
+          700
+        ],
+        [
+          983,
+          656
+        ],
+        [
+          975,
+          594
+        ],
+        [
+          973,
+          478
+        ]
+      ]
+    },
+    {
+      "name": "Fatton club",
+      "data": {
+        "grade": "7a",
+        "length": 28,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          1034,
+          780
+        ],
+        [
+          1034,
+          744
+        ],
+        [
+          1031,
+          710
+        ],
+        [
+          1031,
+          672
+        ],
+        [
+          1008,
+          594
+        ],
+        [
+          1010,
+          536
+        ],
+        [
+          1006,
+          496
+        ]
+      ]
+    },
+    {
+      "name": "Quaglia sovversiva",
+      "data": {
+        "grade": "???",
+        "length": 38,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          1045,
+          455
+        ],
+        [
+          1035,
+          394
+        ],
+        [
+          1041,
+          334
+        ]
+      ]
+    },
+    {
+      "name": "il ministro dei temporali",
+      "data": {
+        "grade": "6c",
+        "length": 28,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          1068,
+          777
+        ],
+        [
+          1058,
+          714
+        ],
+        [
+          1068,
+          669
+        ],
+        [
+          1064,
+          620
+        ],
+        [
+          1064,
+          559
+        ],
+        [
+          1047,
+          474
+        ]
+      ]
+    },
+    {
+      "name": "Er capocantiere",
+      "data": {
+        "grade": "???",
+        "length": "",
+        "bolts": "",
+        "notes": "da finire"
+      },
+      "points": [
+        [
+          1270,
+          652
+        ],
+        [
+          1246,
+          624
+        ],
+        [
+          1246,
+          610
+        ],
+        [
+          1249,
+          542
+        ],
+        [
+          1264,
+          459
+        ]
+      ]
+    },
+    {
+      "name": "de janas",
+      "data": {
+        "grade": "7b+",
+        "length": 38,
+        "bolts": "",
+        "notes": ""
+      },
+      "points": [
+        [
+          1294,
+          746
+        ],
+        [
+          1294,
+          658
+        ],
+        [
+          1294,
+          602
+        ],
+        [
+          1305,
+          534
+        ],
+        [
+          1299,
+          483
+        ],
+        [
+          1285,
+          442
+        ],
+        [
+          1278,
+          396
+        ],
+        [
+          1275,
+          345
+        ]
+      ]
+    }
+  ]
+}

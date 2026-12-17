@@ -1,0 +1,6 @@
+{
+  "title": "Cengia",
+  "sectors": [
+    { "name": "Settore Destro", "image": "cengia-settore-destro.jpeg", "data": "cengia-settore-destro.json" }
+  ]
+}
