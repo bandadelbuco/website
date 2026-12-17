@@ -8,14 +8,13 @@
   VIEWER PUBBLICO
   ----------------
   Legge l'elenco dei settori di una falesia. Di solito si arriva qui da falesie.html con
-  l'indirizzo  viewer.html?f=<id-falesia>  e il file dei settori è indicato in falesie.json
-  (campo "sectors"). Senza ?f= legge `sectors.json` nella stessa cartella. Formato:
+  l'indirizzo  viewer.html?f=<id-falesia>  e il file dei settori è unico e si chiama `sectors.json`
+  nella stessa cartella. Formato:
 
   {
-    "title": "Falesia di Esempio",
     "sectors": [
-      { "name": "Settore A", "image": "img/settore-a.jpg", "data": "data/settore-a.json" },
-      { "name": "Settore B", "image": "img/settore-b.jpg", "data": "data/settore-b.json" }
+      { "crag": "crag_name", "name": "Settore A", "image": "img/settore-a.jpg", "data": "data/settore-a.json" },
+      { "crag": "crag_name", "name": "Settore B", "image": "img/settore-b.jpg", "data": "data/settore-b.json" }
     ]
   }
 
@@ -378,7 +377,19 @@ function demoConfig() {
       ? 'Modalità demo: la pagina è aperta da file locale e il browser non permette di leggere ' + file + '. Servila da un server web (es. "python3 -m http.server") per usare i tuoi dati.'
       : 'Modalità demo: ' + file + ' non trovato nella stessa cartella di questa pagina.';
   }
+  
+  // un solo sectors.json per tutte le falesie: tengo solo i settori della falesia richiesta
+  if (cfg.sectors.some(s => s.crag)) {
+    if (!cragId) { location.replace('falesie.html'); return; }   // senza ?f= non so quale falesia mostrare
+    cfg.sectors = cfg.sectors.filter(s => s.crag === cragId);
+  }
   $('title').textContent = cragName || cfg.title || 'Falesia';
+  if (cragName) document.title = cragName + ' – La Banda Del Buco';
+  if (!cfg.sectors.length) {
+    showMessage('Nessun settore disponibile per questa falesia.<br><a href="falesie.html" style="color:var(--accent)">← Torna alle falesie</a>');
+    return;
+  }
+  
   buildTabs();
   const wanted = location.hash.slice(1);
   let idx = cfg.sectors.findIndex(s => slugify(s.name) === wanted);
