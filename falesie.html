@@ -146,6 +146,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var crags = [], markers = {}, cards = {}, map = null, selectedId = null;
+  var sectorCount = {};   // id falesia -> numero di settori in sectors.json
 
   function fmt(p) { return p.lat.toFixed(5) + ', ' + p.lng.toFixed(5); }
   function validPt(p) { return p && typeof p.lat === 'number' && typeof p.lng === 'number'; }
@@ -153,6 +154,7 @@
     var d = validPt(c.parking) ? c.parking : c.gps;
     return 'https://www.google.com/maps/dir/?api=1&destination=' + d.lat + ',' + d.lng;
   }
+  function hasSectors(c) { return sectorCount[c.id] > 0 || typeof c.sectors === 'string'; }
   function sectorsUrl(c) { return 'viewer.html?f=' + encodeURIComponent(c.id); }
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -171,7 +173,7 @@
 
       var h = el('h2', null, c.name);
       if (c.placeholder && validPt(c.gps)) h.appendChild(el('span', 'tag warn', 'Posizione provvisoria'));
-      if (!c.sectors) h.appendChild(el('span', 'tag', 'Settori in arrivo'));
+      if (!hasSectors(c)) h.appendChild(el('span', 'tag', 'Settori in arrivo'));
       card.appendChild(h);
 
       if (c.description) card.appendChild(el('p', 'desc', c.description));
@@ -185,7 +187,7 @@
       }
 
       var actions = el('div', 'actions');
-      if (c.sectors) {
+      if (!hasSectors(c)) {
         var go = el('a', 'btn primary', 'Vedi i settori →');
         go.href = sectorsUrl(c);
         actions.appendChild(go);
@@ -247,7 +249,7 @@
   function popupFor(c) {
     var box = el('div', 'popup');
     box.appendChild(el('strong', null, c.name));
-    if (c.sectors) {
+    if (!hasSectors(c)) {
       var a = el('a', null, 'Vedi i settori →'); a.href = sectorsUrl(c); box.appendChild(a);
     } else {
       box.appendChild(el('span', null, 'Settori in arrivo'));
@@ -313,9 +315,16 @@
     initMap();
   }
 
-  fetch('falesie.json', { cache: 'no-cache' })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(start)
+  function loadJson(url) {
+    return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  Promise.all([loadJson('falesie.json'), loadJson('sectors.json').catch(function () { return null; })])
+    .then(function (res) {
+      ((res[1] && res[1].sectors) || []).forEach(function (s) {
+        if (s && s.crag) sectorCount[s.crag] = (sectorCount[s.crag] || 0) + 1;
+      });
+      start(res[0]);
+    })
     .catch(function () {
       var b = $('banner'); b.hidden = false;
       b.textContent = location.protocol === 'file:'
