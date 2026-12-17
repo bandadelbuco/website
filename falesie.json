@@ -13,18 +13,18 @@
     {
       "id": "anticoli-corrado-porcilaia",
       "name": "Anticoli Corrado",
-      "description": "Falesia segnaposto: sostituisci o elimina questa voce.",
-      "access": "Come arrivare: da inserire.",
+      "description": "Falesia prettamente estiva ma molto piccola a meno di un'ora da Roma.",
+      "access": "Come arrivare: questo non ve lo possiamo dire.",
       "sectors": "sectors-anticoli.json",
       "gps": { "lat": 42.9, "lng": 12.1 },
       "parking": null
     },
     {
-      "id": "esempio-2",
-      "name": "Falesia di esempio 2",
-      "description": "Falesia segnaposto: sostituisci o elimina questa voce.",
+      "id": "cengia",
+      "name": "La Cengia di Grotti",
+      "description": "Gioiellino invernale.",
       "access": "Come arrivare: da inserire.",
-      "sectors": null,
+      "sectors": "sectors-cengia.json",
       "gps": { "lat": 43.90, "lng": 10.80 },
       "parking": null,
       "placeholder": true
