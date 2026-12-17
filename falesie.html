@@ -16,7 +16,6 @@
     "name": "Gabbiotto",
     "description": "...",
     "access": "Come arrivare ...",
-    "sectors": "sectors.json",            // file con i settori; null = "Settori in arrivo"
     "gps": { "lat": 44.10, "lng": 11.20 },        // posizione della falesia
     "parking": { "lat": 44.095, "lng": 11.185 },  // parcheggio (facoltativo, null per ometterlo)
     "placeholder": true                   // true = mostra "Posizione provvisoria"; togli quando metti i dati veri
@@ -187,7 +186,7 @@
       }
 
       var actions = el('div', 'actions');
-      if (!hasSectors(c)) {
+      if (hasSectors(c)) {
         var go = el('a', 'btn primary', 'Vedi i settori →');
         go.href = sectorsUrl(c);
         actions.appendChild(go);
@@ -249,7 +248,7 @@
   function popupFor(c) {
     var box = el('div', 'popup');
     box.appendChild(el('strong', null, c.name));
-    if (!hasSectors(c)) {
+    if (hasSectors(c)) {
       var a = el('a', null, 'Vedi i settori →'); a.href = sectorsUrl(c); box.appendChild(a);
     } else {
       box.appendChild(el('span', null, 'Settori in arrivo'));
