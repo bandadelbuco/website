@@ -11,14 +11,13 @@
       "parking": { "lat": 42.628456805629895, "lng": 12.78298723784267 }
     },
     {
-      "id": "esempio-1",
-      "name": "Falesia di esempio 1",
+      "id": "anticoli-corrado-porcilaia",
+      "name": "Anticoli Corrado",
       "description": "Falesia segnaposto: sostituisci o elimina questa voce.",
       "access": "Come arrivare: da inserire.",
-      "sectors": null,
+      "sectors": "sectors-anticoli.json",
       "gps": { "lat": 42.9, "lng": 12.1 },
-      "parking": null,
-      "placeholder": true
+      "parking": null
     },
     {
       "id": "esempio-2",
