@@ -1,8 +1,8 @@
 {
   "sectors": [
     { "crag": "gabbiotto", "name": "Settore Alto", "image": "gabbiotto-alto.jpeg", "data": "gabbiotto-alto.json" },
-    { "crag": "gabbiotto", "name": "Settore Basso", "image": "gabbiotto-basso.jpeg", "data": "gabbiotto-basso.json" }
-    { "crag": "cengia", "name": "Settore Destro", "image": "cengia-settore-destro.jpeg", "data": "cengia-settore-destro.json" }
+    { "crag": "gabbiotto", "name": "Settore Basso", "image": "gabbiotto-basso.jpeg", "data": "gabbiotto-basso.json" },
+    { "crag": "cengia", "name": "Settore Destro", "image": "cengia-settore-destro.jpeg", "data": "cengia-settore-destro.json" },
     { "crag": "anticoli", "name": "Porcilaia", "image": "anticoli-corrado-porcilaia.jpeg", "data": "anticoli-corrado-porcilaia.json" }    
   ]
 }
